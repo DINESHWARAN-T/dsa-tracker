@@ -1,0 +1,200 @@
+
+* {
+    box-sizing: border-box;
+        margin: 0;
+            padding: 0;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                    background: #f4f6fb;
+                        color: #222;
+                            padding: 20px;
+                            }
+
+                            header {
+                                text-align: center;
+                                    margin-bottom: 25px;
+                                    }
+
+                                    header h1 {
+                                        font-size: 30px;
+                                            color: #263b70;
+                                                margin-bottom: 8px;
+                                                }
+
+                                                header p {
+                                                    color: #666;
+                                                    }
+
+                                                    .summary {
+                                                        display: flex;
+                                                            justify-content: center;
+                                                                gap: 15px;
+                                                                    margin-bottom: 30px;
+                                                                        flex-wrap: wrap;
+                                                                        }
+
+                                                                        .summary-card {
+                                                                            background: white;
+                                                                                padding: 18px;
+                                                                                    border-radius: 12px;
+                                                                                        text-align: center;
+                                                                                            flex: 1;
+                                                                                                min-width: 100px;
+                                                                                                    box-shadow: 0 2px 8px #00000012;
+                                                                                                    }
+
+                                                                                                    .summary-card h3 {
+                                                                                                        font-size: 15px;
+                                                                                                            color: #666;
+                                                                                                            }
+
+                                                                                                            .summary-card p {
+                                                                                                                font-size: 25px;
+                                                                                                                    font-weight: bold;
+                                                                                                                        margin-top: 8px;
+                                                                                                                        }
+
+                                                                                                                        .dashboard {
+                                                                                                                            display: grid;
+                                                                                                                                grid-template-columns: repeat(3, 1fr);
+                                                                                                                                    gap: 18px;
+                                                                                                                                    }
+
+                                                                                                                                    .difficulty {
+                                                                                                                                        background: white;
+                                                                                                                                            padding: 18px;
+                                                                                                                                                border-radius: 12px;
+                                                                                                                                                    min-height: 250px;
+                                                                                                                                                        box-shadow: 0 2px 8px #00000012;
+                                                                                                                                                        }
+
+                                                                                                                                                        .difficulty h2 {
+                                                                                                                                                            margin-bottom: 15px;
+                                                                                                                                                            }
+
+                                                                                                                                                            .easy h2 {
+                                                                                                                                                                color: #198754;
+                                                                                                                                                                }
+
+                                                                                                                                                                .medium h2 {
+                                                                                                                                                                    color: #d69a00;
+                                                                                                                                                                    }
+
+                                                                                                                                                                    .hard h2 {
+                                                                                                                                                                        color: #dc3545;
+                                                                                                                                                                        }
+
+                                                                                                                                                                        button {
+                                                                                                                                                                            border: none;
+                                                                                                                                                                                padding: 10px 13px;
+                                                                                                                                                                                    border-radius: 7px;
+                                                                                                                                                                                        cursor: pointer;
+                                                                                                                                                                                            font-weight: bold;
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                            .add-problem-btn {
+                                                                                                                                                                                                background: #263b70;
+                                                                                                                                                                                                    color: white;
+                                                                                                                                                                                                        width: 100%;
+                                                                                                                                                                                                            margin-bottom: 15px;
+                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                            .problem-card {
+                                                                                                                                                                                                                background: #f4f6fb;
+                                                                                                                                                                                                                    padding: 12px;
+                                                                                                                                                                                                                        border-radius: 8px;
+                                                                                                                                                                                                                            margin-bottom: 12px;
+                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                            .problem-info {
+                                                                                                                                                                                                                                display: flex;
+                                                                                                                                                                                                                                    flex-direction: column;
+                                                                                                                                                                                                                                        gap: 7px;
+                                                                                                                                                                                                                                            overflow-wrap: anywhere;
+                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                            .completed {
+                                                                                                                                                                                                                                                color: green;
+                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                .pending {
+                                                                                                                                                                                                                                                    color: #d69a00;
+                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                    .problem-actions {
+                                                                                                                                                                                                                                                        display: flex;
+                                                                                                                                                                                                                                                            flex-wrap: wrap;
+                                                                                                                                                                                                                                                                gap: 6px;
+                                                                                                                                                                                                                                                                    margin-top: 12px;
+                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                    .problem-actions button {
+                                                                                                                                                                                                                                                                        font-size: 12px;
+                                                                                                                                                                                                                                                                            padding: 8px;
+                                                                                                                                                                                                                                                                                background: #e1e5ef;
+                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                .modal {
+                                                                                                                                                                                                                                                                                    display: none;
+                                                                                                                                                                                                                                                                                        position: fixed;
+                                                                                                                                                                                                                                                                                            inset: 0;
+                                                                                                                                                                                                                                                                                                background: #00000088;
+                                                                                                                                                                                                                                                                                                    padding: 20px;
+                                                                                                                                                                                                                                                                                                        align-items: center;
+                                                                                                                                                                                                                                                                                                            justify-content: center;
+                                                                                                                                                                                                                                                                                                                z-index: 10;
+                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                .modal-content {
+                                                                                                                                                                                                                                                                                                                    background: white;
+                                                                                                                                                                                                                                                                                                                        padding: 22px;
+                                                                                                                                                                                                                                                                                                                            border-radius: 12px;
+                                                                                                                                                                                                                                                                                                                                width: 100%;
+                                                                                                                                                                                                                                                                                                                                    max-width: 400px;
+                                                                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                                                                    .modal-content h2 {
+                                                                                                                                                                                                                                                                                                                                        margin-bottom: 18px;
+                                                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                                                        #modalFields {
+                                                                                                                                                                                                                                                                                                                                            display: flex;
+                                                                                                                                                                                                                                                                                                                                                flex-direction: column;
+                                                                                                                                                                                                                                                                                                                                                    gap: 9px;
+                                                                                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                                                                                    #modalFields input,
+                                                                                                                                                                                                                                                                                                                                                    #modalFields select {
+                                                                                                                                                                                                                                                                                                                                                        padding: 11px;
+                                                                                                                                                                                                                                                                                                                                                            border: 1px solid #ccc;
+                                                                                                                                                                                                                                                                                                                                                                border-radius: 7px;
+                                                                                                                                                                                                                                                                                                                                                                    width: 100%;
+                                                                                                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                                                                                                    .modal-actions {
+                                                                                                                                                                                                                                                                                                                                                                        display: flex;
+                                                                                                                                                                                                                                                                                                                                                                            gap: 10px;
+                                                                                                                                                                                                                                                                                                                                                                                margin-top: 18px;
+                                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                                #modalSave {
+                                                                                                                                                                                                                                                                                                                                                                                    background: #263b70;
+                                                                                                                                                                                                                                                                                                                                                                                        color: white;
+                                                                                                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                                                                                                        #modalClose {
+                                                                                                                                                                                                                                                                                                                                                                                            background: #ddd;
+                                                                                                                                                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                                                                                                                                                            @media (max-width: 750px) {
+                                                                                                                                                                                                                                                                                                                                                                                                .dashboard {
+                                                                                                                                                                                                                                                                                                                                                                                                        grid-template-columns: 1fr;
+                                                                                                                                                                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                body {
+                                                                                                                                                                                                                                                                                                                                                                                                                        padding: 12px;
+                                                                                                                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                                                                                                                            
