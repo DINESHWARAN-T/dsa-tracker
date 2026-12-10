@@ -654,7 +654,7 @@ function createProblemCard(problem) {
     const completeBtn = document.createElement("button");
     completeBtn.className = "complete-btn";
     completeBtn.textContent =
-        problem.completed ? "Undo" : "Completed";
+        problem.completed ? "Undo" : "Mark Completed";
 
     completeBtn.addEventListener("click", () => {
         completeProblem(problem.id);
