@@ -1,97 +1,66 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSA Tracker</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="app">
+        <header class="top">
+            <h1>DSA Tracker</h1>
+            <p>Track your LeetCode practice</p>
+        </header>
 
-<header>
-<h1>DSA Tracker</h1>
-<p>Track your LeetCode journey</p>
-</header>
+        <section class="summary">
+            <div class="stat">
+                <span id="totalCount">0</span>
+                <small>Total</small>
+            </div>
+            <div class="stat">
+                <span id="completedCount">0</span>
+                <small>Completed</small>
+            </div>
+            <div class="stat">
+                <span id="pendingCount">0</span>
+                <small>Pending</small>
+            </div>
+        </section>
 
-<section class="summary">
-<div class="summary-card">
-<h3>Total</h3>
-<p id="totalCount">0</p>
-</div>
+        <button class="add-main" onclick="addProblem()">
+            + Add Problem
+        </button>
 
-<div class="summary-card">
-<h3>Completed</h3>
-<p id="completedCount">0</p>
-</div>
+        <section class="topic-management">
+            <div>
+                <h3>Manage Topics</h3>
+                <p>Add your own DSA categories.</p>
+            </div>
+            <button onclick="addTopic()">+ Add Topic</button>
+        </section>
 
-<div class="summary-card">
-<h3>Pending</h3>
-<p id="pendingCount">0</p>
-</div>
+        <section class="columns">
+            <div class="column easy">
+                <h2>Easy <span id="easyCount">0</span></h2>
+                <div id="easyTopics" class="topic-filters"></div>
+                <div id="easyList" class="problem-list"></div>
+            </div>
 
-<div class="stats-container">
+            <div class="column medium">
+                <h2>Medium <span id="mediumCount">0</span></h2>
+                <div id="mediumTopics" class="topic-filters"></div>
+                <div id="mediumList" class="problem-list"></div>
+            </div>
 
-            <div class="stat-card">
-                    <h3>Easy</h3>
-                            <p id="easyCount">0</p>
-                                </div>
+            <div class="column hard">
+                <h2>Hard <span id="hardCount">0</span></h2>
+                <div id="hardTopics" class="topic-filters"></div>
+                <div id="hardList" class="problem-list"></div>
+            </div>
+        </section>
+    </main>
 
-                                    <div class="stat-card">
-                                            <h3>Medium</h3>
-                                                    <p id="mediumCount">0</p>
-                                                        </div>
-
-                                                            <div class="stat-card">
-                                                                    <h3>Hard</h3>
-                                                                            <p id="hardCount">0</p>
-                                                                                </div>
-
-                                                                                </div>
-
-</section>
-
-<main class="dashboard">
-
-<section class="difficulty easy">
-<h2>Easy</h2>
-<button class="add-problem-btn" data-difficulty="Easy">
-+ Add Problem
-</button>
-<div id="easyList" class="problem-list"></div>
-</section>
-
-<section class="difficulty medium">
-<h2>Medium</h2>
-<button class="add-problem-btn" data-difficulty="Medium">
-+ Add Problem
-</button>
-<div id="mediumList" class="problem-list"></div>
-</section>
-
-<section class="difficulty hard">
-<h2>Hard</h2>
-<button class="add-problem-btn" data-difficulty="Hard">
-+ Add Problem
-</button>
-<div id="hardList" class="problem-list"></div>
-</section>
-
-</main>
-
-<div id="modal" class="modal">
-<div class="modal-content">
-<h2 id="modalTitle">Add Problem</h2>
-
-<div id="modalFields"></div>
-
-<div class="modal-actions">
-<button id="modalSave">Save</button>
-<button id="modalClose">Cancel</button>
-</div>
-</div>
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
