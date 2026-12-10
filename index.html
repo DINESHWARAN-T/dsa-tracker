@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
 </head>
 <body>
     <main class="app">
+
         <header class="top">
             <h1>DSA Tracker</h1>
             <p>Track your LeetCode practice</p>
@@ -18,10 +20,12 @@
                 <span id="totalCount">0</span>
                 <small>Total</small>
             </div>
+
             <div class="stat">
                 <span id="completedCount">0</span>
                 <small>Completed</small>
             </div>
+
             <div class="stat">
                 <span id="pendingCount">0</span>
                 <small>Pending</small>
@@ -37,29 +41,50 @@
                 <h3>Manage Topics</h3>
                 <p>Add your own DSA categories.</p>
             </div>
-            <button onclick="addTopic()">+ Add Topic</button>
+
+            <button onclick="addTopic()">
+                + Add Topic
+            </button>
         </section>
 
         <section class="columns">
+
             <div class="column easy">
-                <h2>Easy <span id="easyCount">0</span></h2>
+                <h2>
+                    Easy
+                    <span id="easyCount">0</span>
+                </h2>
+
                 <div id="easyTopics" class="topic-filters"></div>
                 <div id="easyList" class="problem-list"></div>
             </div>
 
             <div class="column medium">
-                <h2>Medium <span id="mediumCount">0</span></h2>
+                <h2>
+                    Medium
+                    <span id="mediumCount">0</span>
+                </h2>
+
                 <div id="mediumTopics" class="topic-filters"></div>
                 <div id="mediumList" class="problem-list"></div>
             </div>
 
             <div class="column hard">
-                <h2>Hard <span id="hardCount">0</span></h2>
+                <h2>
+                    Hard
+                    <span id="hardCount">0</span>
+                </h2>
+
                 <div id="hardTopics" class="topic-filters"></div>
                 <div id="hardList" class="problem-list"></div>
             </div>
+
         </section>
+
     </main>
+
+    <!-- In-page forms will be displayed here -->
+    <div id="modalRoot"></div>
 
     <script src="script.js"></script>
 </body>
