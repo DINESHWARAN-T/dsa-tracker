@@ -1,4 +1,3 @@
-
 const DEFAULT_TOPICS = [
     "Array / String",
     "Two Pointers",
@@ -27,6 +26,8 @@ const DEFAULT_TOPICS = [
     "Uncategorized"
 ];
 
+// STORAGE
+
 let topics = JSON.parse(localStorage.getItem("dsaTopics")) || [
     ...DEFAULT_TOPICS
 ];
@@ -44,8 +45,6 @@ let activeFilters = {
     Medium: "All",
     Hard: "All"
 };
-
-// STORAGE
 
 function saveProblems() {
     localStorage.setItem("dsaProblems", JSON.stringify(problems));
@@ -462,6 +461,7 @@ function completeProblem(id) {
     const problem = problems.find(p => p.id === id);
     if (!problem) return;
 
+    // Completed problem: clicking Undo changes it to pending.
     if (problem.completed) {
         problem.completed = false;
         saveProblems();
@@ -469,6 +469,7 @@ function completeProblem(id) {
         return;
     }
 
+    // Pending problem: ask for difficulty and position.
     openModal(
         "Complete Problem",
         `
@@ -489,7 +490,7 @@ function completeProblem(id) {
 
             insertProblem(problem, data.get("position"));
         },
-        "Mark Completed"
+        "Mark as Completed"
     );
 }
 
@@ -648,13 +649,26 @@ function createProblemCard(problem) {
     topic.className = "problem-topic";
     topic.textContent = problem.topic;
 
+    // Actual problem status
+    const status = document.createElement("div");
+    status.className = problem.completed
+        ? "problem-status status-completed"
+        : "problem-status status-pending";
+
+    status.textContent = problem.completed
+        ? "Completed"
+        : "Pending";
+
     const actions = document.createElement("div");
     actions.className = "actions";
 
+    // Completion action
     const completeBtn = document.createElement("button");
     completeBtn.className = "complete-btn";
-    completeBtn.textContent =
-        problem.completed ? "Undo" : "Mark Completed";
+
+    completeBtn.textContent = problem.completed
+        ? "Undo"
+        : "Mark Completed";
 
     completeBtn.addEventListener("click", () => {
         completeProblem(problem.id);
@@ -693,6 +707,7 @@ function createProblemCard(problem) {
         title,
         number,
         topic,
+        status,
         actions
     );
 
