@@ -1,332 +1,618 @@
 
-let problems = JSON.parse(localStorage.getItem("dsaProblems")) || [];
-
-function saveProblems() {
-localStorage.setItem("dsaProblems", JSON.stringify(problems));
-}
-
-function generateId() {
-return Date.now().toString() + Math.random().toString(16).slice(2);
-}
-
-function openModal(title, fields, saveFunction) {
-document.getElementById("modalTitle").textContent = title;
-document.getElementById("modalFields").innerHTML = fields;
-document.getElementById("modalSave").onclick = saveFunction;
-document.getElementById("modal").style.display = "flex";
-}
-
-function closeModal() {
-document.getElementById("modal").style.display = "none";
-}
-
-function getPositionIndex(list, position) {
-if (position === "top") return 0;
-if (position === "middle") return Math.ceil(list.length / 2);
-return list.length;
-}
-
-function insertProblem(problem, difficulty, position) {
-problems = problems.filter(p => p.id !== problem.id);
-
-const targetList = problems.filter(
-p => p.difficulty === difficulty
-);
-
-const otherProblems = problems.filter(
-p => p.difficulty !== difficulty
-);
-
-problem.difficulty = difficulty;
-
-targetList.splice(
-getPositionIndex(targetList, position),
-0,
-problem
-);
-
-problems = [...otherProblems, ...targetList];
-
-saveProblems();
-renderProblems();
-}
-
-function addProblem(defaultDifficulty = "Easy") {
-const fields = `
-<label>LeetCode Number</label>
-<input id="problemNumber" type="number" placeholder="Example: 1">
-
-<label>Problem Name</label>
-<input id="problemName" placeholder="Example: Two Sum">
-
-<label>Difficulty</label>
-<select id="problemDifficulty">
-<option value="Easy">Easy</option>
-<option value="Medium">Medium</option>
-<option value="Hard">Hard</option>
-</select>
-
-<label>Insert Position</label>
-<select id="problemPosition">
-<option value="top">Top</option>
-<option value="middle">Middle</option>
-<option value="bottom">Bottom</option>
-</select>
-`;
-
-openModal("Add Problem", fields, () => {
-const number = document.getElementById("problemNumber").value.trim();
-const name = document.getElementById("problemName").value.trim();
-const difficulty = document.getElementById("problemDifficulty").value;
-const position = document.getElementById("problemPosition").value;
-
-if (!number || !name) {
-alert("Enter problem number and name.");
-return;
-}
-
-if (problems.some(p => String(p.number) === number)) {
-alert("Problem already exists!");
-return;
-}
-
-const problem = {
-id: generateId(),
-number,
-name,
-difficulty,
-completed: false
-};
-
-insertProblem(problem, difficulty, position);
-closeModal();
-});
-
-document.getElementById("problemDifficulty").value = defaultDifficulty;
-}
-
-function toggleComplete(id) {
-const problem = problems.find(p => p.id === id);
-if (!problem) return;
-
-if (problem.completed) {
-problem.completed = false;
-saveProblems();
-renderProblems();
-return;
-}
-
-const fields = `
-<label>Next Priority Difficulty</label>
-<select id="nextDifficulty">
-<option value="Easy">Easy</option>
-<option value="Medium">Medium</option>
-<option value="Hard">Hard</option>
-</select>
-
-<label>Move Position</label>
-<select id="nextPosition">
-<option value="top">Top</option>
-<option value="middle">Middle</option>
-<option value="bottom">Bottom</option>
-</select>
-`;
-
-openModal("Complete Problem", fields, () => {
-const difficulty = document.getElementById("nextDifficulty").value;
-const position = document.getElementById("nextPosition").value;
-
-problem.completed = true;
-insertProblem(problem, difficulty, position);
-closeModal();
-});
-}
-
-function moveProblem(id) {
-const problem = problems.find(p => p.id === id);
-if (!problem) return;
-
-const fields = `
-<label>Difficulty</label>
-<select id="moveDifficulty">
-<option value="Easy">Easy</option>
-<option value="Medium">Medium</option>
-<option value="Hard">Hard</option>
-</select>
-
-<label>Position</label>
-<select id="movePosition">
-<option value="top">Top</option>
-<option value="middle">Middle</option>
-<option value="bottom">Bottom</option>
-</select>
-`;
-
-openModal("Move Problem", fields, () => {
-const difficulty = document.getElementById("moveDifficulty").value;
-const position = document.getElementById("movePosition").value;
-
-insertProblem(problem, difficulty, position);
-closeModal();
-});
-
-document.getElementById("moveDifficulty").value = problem.difficulty;
-}
-
-function editProblem(id) {
-const problem = problems.find(p => p.id === id);
-if (!problem) return;
-
-const fields = `
-<label>LeetCode Number</label>
-<input id="editNumber" type="number" value="${problem.number}">
-
-<label>Problem Name</label>
-<input id="editName" value="${problem.name}">
-
-<label>Difficulty</label>
-<select id="editDifficulty">
-<option value="Easy">Easy</option>
-<option value="Medium">Medium</option>
-<option value="Hard">Hard</option>
-</select>
-`;
-
-openModal("Edit Problem", fields, () => {
-const number = document.getElementById("editNumber").value.trim();
-const name = document.getElementById("editName").value.trim();
-const difficulty = document.getElementById("editDifficulty").value;
-
-if (!number || !name) {
-alert("Enter problem number and name.");
-return;
-}
-
-if (problems.some(p => p.id !== id && String(p.number) === number)) {
-alert("Problem already exists!");
-return;
-}
-
-problem.number = number;
-problem.name = name;
-
-if (problem.difficulty !== difficulty) {
-insertProblem(problem, difficulty, "bottom");
-} else {
-saveProblems();
-renderProblems();
-}
-
-closeModal();
-});
-
-document.getElementById("editDifficulty").value = problem.difficulty;
-}
-
-function deleteProblem(id) {
-if (!confirm("Delete this problem?")) return;
-
-problems = problems.filter(p => p.id !== id);
-
-saveProblems();
-renderProblems();
-}
-
-function renderProblems() {
-const difficulties = ["Easy", "Medium", "Hard"];
-
-difficulties.forEach(difficulty => {
-const container = document.getElementById(
-difficulty.toLowerCase() + "List"
-);
-
-container.innerHTML = "";
-
-const list = problems.filter(
-p => p.difficulty === difficulty
-);
-
-list.forEach(problem => {
-const card = document.createElement("div");
-card.className = "problem-card";
-
-const info = document.createElement("div");
-info.className = "problem-info";
-
-const title = document.createElement("strong");
-title.textContent = `#${problem.number} - ${problem.name}`;
-
-const status = document.createElement("span");
-status.className = problem.completed ? "completed" : "pending";
-status.textContent = problem.completed ? "Completed" : "Pending";
-
-info.append(title, status);
-
-const actions = document.createElement("div");
-actions.className = "problem-actions";
-
-const buttons = [
-[problem.completed ? "Undo" : "Complete",
-() => toggleComplete(problem.id)],
-["Move", () => moveProblem(problem.id)],
-["Edit", () => editProblem(problem.id)],
-["Delete", () => deleteProblem(problem.id)]
+const DEFAULT_TOPICS = [
+    "Array / String",
+    "Two Pointers",
+    "Sliding Window",
+    "Matrix",
+    "Hashmap",
+    "Intervals",
+    "Stack",
+    "Linked List",
+    "Binary Tree General",
+    "Binary Tree BFS",
+    "Binary Search Tree",
+    "Binary Tree DFS",
+    "Graphs",
+    "Advanced Graphs",
+    "Heap / Priority Queue",
+    "Backtracking",
+    "Trie",
+    "Divide and Conquer",
+    "Kadane's Algorithm",
+    "Binary Search",
+    "Bit Manipulation",
+    "Math",
+    "1D DP",
+    "Multidimensional DP",
+    "Uncategorized"
 ];
 
-buttons.forEach(([label, action]) => {
-const button = document.createElement("button");
-button.textContent = label;
-button.onclick = action;
-actions.appendChild(button);
+let topics = JSON.parse(localStorage.getItem("dsaTopics")) || [
+    ...DEFAULT_TOPICS
+];
+
+let problems = JSON.parse(localStorage.getItem("dsaProblems")) || [];
+
+// Keep older problem records compatible.
+problems.forEach(problem => {
+    if (!problem.topic || !topics.includes(problem.topic)) {
+        problem.topic = "Uncategorized";
+    }
 });
 
-card.append(info, actions);
-container.appendChild(card);
-});
-});
+let activeFilters = {
+    Easy: "All",
+    Medium: "All",
+    Hard: "All"
+};
 
-updateSummary();
+function saveProblems() {
+    localStorage.setItem("dsaProblems", JSON.stringify(problems));
 }
 
+function saveTopics() {
+    localStorage.setItem("dsaTopics", JSON.stringify(topics));
+}
+
+function askPosition() {
+    let answer = prompt(
+        "Position: Top, Middle, or Bottom?",
+        "Bottom"
+    );
+
+    if (!answer) return null;
+
+    answer = answer.trim().toLowerCase();
+
+    if (!["top", "middle", "bottom"].includes(answer)) {
+        alert("Enter Top, Middle, or Bottom.");
+        return null;
+    }
+
+    return answer;
+}
+
+function askDifficulty(defaultValue = "Easy") {
+    let difficulty = prompt(
+        "Difficulty: Easy, Medium, or Hard",
+        defaultValue
+    );
+
+    if (!difficulty) return null;
+
+    difficulty = difficulty.trim().toLowerCase();
+
+    difficulty =
+        difficulty.charAt(0).toUpperCase() +
+        difficulty.slice(1);
+
+    if (!["Easy", "Medium", "Hard"].includes(difficulty)) {
+        alert("Invalid difficulty.");
+        return null;
+    }
+
+    return difficulty;
+}
+
+function askTopic(defaultValue = null) {
+    let message = "Choose a topic by entering its number:\n\n";
+
+    topics.forEach((topic, index) => {
+        message += `${index + 1}. ${topic}\n`;
+    });
+
+    let defaultNumber = defaultValue
+        ? topics.indexOf(defaultValue) + 1
+        : 1;
+
+    let answer = prompt(
+        message,
+        String(defaultNumber)
+    );
+
+    if (answer === null) return null;
+
+    let index = Number(answer) - 1;
+
+    if (
+        !Number.isInteger(Number(answer)) ||
+        index < 0 ||
+        index >= topics.length
+    ) {
+        alert("Invalid topic selection.");
+        return null;
+    }
+
+    return topics[index];
+}
+
+// Insert at the selected position within a difficulty.
+function insertProblem(problem, position) {
+    problems = problems.filter(p => p.id !== problem.id);
+
+    let sameDifficulty = problems.filter(
+        p => p.difficulty === problem.difficulty
+    );
+
+    let otherProblems = problems.filter(
+        p => p.difficulty !== problem.difficulty
+    );
+
+    if (position === "top") {
+        sameDifficulty.unshift(problem);
+    } else if (position === "middle") {
+        let middle = Math.ceil(sameDifficulty.length / 2);
+        sameDifficulty.splice(middle, 0, problem);
+    } else {
+        sameDifficulty.push(problem);
+    }
+
+    problems = [...otherProblems, ...sameDifficulty];
+
+    saveProblems();
+    renderProblems();
+}
+
+// Add problem
+function addProblem() {
+    let number = prompt("Enter LeetCode problem number:");
+
+    if (number === null || !number.trim()) return;
+
+    number = number.trim();
+
+    if (problems.some(p => p.number === number)) {
+        alert("This problem number already exists.");
+        return;
+    }
+
+    let name = prompt("Enter problem name:");
+
+    if (name === null || !name.trim()) return;
+
+    let difficulty = askDifficulty();
+    if (!difficulty) return;
+
+    let topic = askTopic();
+    if (!topic) return;
+
+    let position = askPosition();
+    if (!position) return;
+
+    let problem = {
+        id: Date.now(),
+        number: number,
+        name: name.trim(),
+        difficulty: difficulty,
+        topic: topic,
+        completed: false
+    };
+
+    insertProblem(problem, position);
+}
+
+// Add a custom topic
+function addTopic() {
+    let topic = prompt("Enter your new DSA topic:");
+
+    if (!topic || !topic.trim()) return;
+
+    topic = topic.trim();
+
+    if (topics.some(t => t.toLowerCase() === topic.toLowerCase())) {
+        alert("This topic already exists.");
+        return;
+    }
+
+    topics.splice(topics.length - 1, 0, topic);
+
+    saveTopics();
+    renderProblems();
+
+    alert("Topic added successfully.");
+}
+
+// Rename a custom topic
+function renameTopic(oldTopic) {
+    if (DEFAULT_TOPICS.includes(oldTopic)) {
+        alert("Default topics cannot be renamed.");
+        return;
+    }
+
+    let newTopic = prompt("Enter new topic name:", oldTopic);
+
+    if (!newTopic || !newTopic.trim()) return;
+
+    newTopic = newTopic.trim();
+
+    if (topics.some(
+        t => t.toLowerCase() === newTopic.toLowerCase()
+    )) {
+        alert("This topic already exists.");
+        return;
+    }
+
+    topics = topics.map(t =>
+        t === oldTopic ? newTopic : t
+    );
+
+    problems.forEach(p => {
+        if (p.topic === oldTopic) {
+            p.topic = newTopic;
+        }
+    });
+
+    Object.keys(activeFilters).forEach(difficulty => {
+        if (activeFilters[difficulty] === oldTopic) {
+            activeFilters[difficulty] = newTopic;
+        }
+    });
+
+    saveTopics();
+    saveProblems();
+    renderProblems();
+}
+
+// Delete a custom topic
+function deleteTopic(topic) {
+    if (DEFAULT_TOPICS.includes(topic)) {
+        alert("Default topics cannot be deleted.");
+        return;
+    }
+
+    if (!confirm(
+        `Delete "${topic}"? Its problems will move to Uncategorized.`
+    )) return;
+
+    topics = topics.filter(t => t !== topic);
+
+    problems.forEach(p => {
+        if (p.topic === topic) {
+            p.topic = "Uncategorized";
+        }
+    });
+
+    Object.keys(activeFilters).forEach(difficulty => {
+        if (activeFilters[difficulty] === topic) {
+            activeFilters[difficulty] = "All";
+        }
+    });
+
+    saveTopics();
+    saveProblems();
+    renderProblems();
+}
+
+// Manage topics
+function manageTopics() {
+    let customTopics = topics.filter(
+        t => !DEFAULT_TOPICS.includes(t)
+    );
+
+    if (customTopics.length === 0) {
+        alert("You have no custom topics yet. Use Add Topic first.");
+        return;
+    }
+
+    let message = "Your custom topics:\n\n";
+
+    customTopics.forEach((topic, index) => {
+        message += `${index + 1}. ${topic}\n`;
+    });
+
+    let choice = prompt(
+        message +
+        "\nEnter a topic number to rename it, or Cancel to exit."
+    );
+
+    if (choice === null || !choice.trim()) return;
+
+    let index = Number(choice) - 1;
+
+    if (
+        !Number.isInteger(Number(choice)) ||
+        index < 0 ||
+        index >= customTopics.length
+    ) {
+        alert("Invalid selection.");
+        return;
+    }
+
+    let selectedTopic = customTopics[index];
+
+    let action = prompt(
+        `Selected: ${selectedTopic}\nEnter R to rename or D to delete.`
+    );
+
+    if (!action) return;
+
+    action = action.trim().toLowerCase();
+
+    if (action === "r") {
+        renameTopic(selectedTopic);
+    } else if (action === "d") {
+        deleteTopic(selectedTopic);
+    } else {
+        alert("Enter R or D.");
+    }
+}
+
+// Complete / Undo
+function completeProblem(id) {
+    let problem = problems.find(p => p.id === id);
+    if (!problem) return;
+
+    if (problem.completed) {
+        problem.completed = false;
+        saveProblems();
+        renderProblems();
+        return;
+    }
+
+    let nextDifficulty = askDifficulty(problem.difficulty);
+    if (!nextDifficulty) return;
+
+    let position = askPosition();
+    if (!position) return;
+
+    problem.completed = true;
+    problem.difficulty = nextDifficulty;
+
+    insertProblem(problem, position);
+}
+
+// Move problem
+function moveProblem(id) {
+    let problem = problems.find(p => p.id === id);
+    if (!problem) return;
+
+    let difficulty = askDifficulty(problem.difficulty);
+    if (!difficulty) return;
+
+    let position = askPosition();
+    if (!position) return;
+
+    problem.difficulty = difficulty;
+
+    insertProblem(problem, position);
+}
+
+// Edit problem
+function editProblem(id) {
+    let problem = problems.find(p => p.id === id);
+    if (!problem) return;
+
+    let number = prompt(
+        "Problem number:",
+        problem.number
+    );
+
+    if (number === null || !number.trim()) return;
+
+    number = number.trim();
+
+    if (problems.some(
+        p => p.id !== id && p.number === number
+    )) {
+        alert("That problem number already exists.");
+        return;
+    }
+
+    let name = prompt(
+        "Problem name:",
+        problem.name
+    );
+
+    if (name === null || !name.trim()) return;
+
+    let difficulty = askDifficulty(problem.difficulty);
+    if (!difficulty) return;
+
+    let topic = askTopic(problem.topic);
+    if (!topic) return;
+
+    let changedDifficulty =
+        difficulty !== problem.difficulty;
+
+    problem.number = number;
+    problem.name = name.trim();
+    problem.difficulty = difficulty;
+    problem.topic = topic;
+
+    if (changedDifficulty) {
+        problems = problems.filter(p => p.id !== id);
+        problems.push(problem);
+    }
+
+    saveProblems();
+    renderProblems();
+}
+
+// Delete problem
+function deleteProblem(id) {
+    if (!confirm("Delete this problem?")) return;
+
+    problems = problems.filter(p => p.id !== id);
+
+    saveProblems();
+    renderProblems();
+}
+
+// Create topic filter buttons
+function renderTopicFilters(difficulty) {
+    const container = document.getElementById(
+        difficulty.toLowerCase() + "Topics"
+    );
+
+    container.innerHTML = "";
+
+    const allButton = document.createElement("button");
+
+    allButton.className =
+        "topic-chip" +
+        (activeFilters[difficulty] === "All" ? " active" : "");
+
+    allButton.textContent =
+        `All (${problems.filter(p => p.difficulty === difficulty).length})`;
+
+    allButton.addEventListener("click", () => {
+        activeFilters[difficulty] = "All";
+        renderProblems();
+    });
+
+    container.appendChild(allButton);
+
+    topics.forEach(topic => {
+        let count = problems.filter(
+            p => p.difficulty === difficulty && p.topic === topic
+        ).length;
+
+        const button = document.createElement("button");
+
+        button.className =
+            "topic-chip" +
+            (activeFilters[difficulty] === topic ? " active" : "");
+
+        button.textContent = `${topic} (${count})`;
+
+        button.addEventListener("click", () => {
+            activeFilters[difficulty] = topic;
+            renderProblems();
+        });
+
+        container.appendChild(button);
+    });
+}
+
+// Create problem cards
+function createProblemCard(problem) {
+    const card = document.createElement("div");
+
+    card.className =
+        "problem" + (problem.completed ? " done" : "");
+
+    const title = document.createElement("div");
+    title.className = "problem-title";
+    title.textContent = problem.name;
+
+    const number = document.createElement("div");
+    number.className = "problem-number";
+    number.textContent = "LeetCode #" + problem.number;
+
+    const topic = document.createElement("div");
+    topic.className = "problem-topic";
+    topic.textContent = problem.topic;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const completeBtn = document.createElement("button");
+    completeBtn.className = "complete-btn";
+    completeBtn.textContent =
+        problem.completed ? "Undo" : "Completed";
+    completeBtn.addEventListener("click", () => {
+        completeProblem(problem.id);
+    });
+
+    const moveBtn = document.createElement("button");
+    moveBtn.textContent = "Move";
+    moveBtn.addEventListener("click", () => {
+        moveProblem(problem.id);
+    });
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", () => {
+        editProblem(problem.id);
+    });
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-btn";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => {
+        deleteProblem(problem.id);
+    });
+
+    actions.append(
+        completeBtn,
+        moveBtn,
+        editBtn,
+        deleteBtn
+    );
+
+    card.append(
+        title,
+        number,
+        topic,
+        actions
+    );
+
+    return card;
+}
+
+// Render all problems and filters
+function renderProblems() {
+    const difficulties = ["Easy", "Medium", "Hard"];
+
+    difficulties.forEach(difficulty => {
+        const container = document.getElementById(
+            difficulty.toLowerCase() + "List"
+        );
+
+        const matching = problems.filter(
+            p => p.difficulty === difficulty
+        );
+
+        const selectedTopic = activeFilters[difficulty];
+
+        const filtered = selectedTopic === "All"
+            ? matching
+            : matching.filter(p => p.topic === selectedTopic);
+
+        container.innerHTML = "";
+
+        renderTopicFilters(difficulty);
+
+        if (filtered.length === 0) {
+            container.innerHTML =
+                '<div class="empty">No problems in this category</div>';
+        }
+
+        filtered.forEach(problem => {
+            container.appendChild(
+                createProblemCard(problem)
+            );
+        });
+    });
+
+    updateSummary();
+}
+
+// Update counters
 function updateSummary() {
-const total = problems.length;
-const completed = problems.filter(p => p.completed).length;
+    const total = problems.length;
 
-document.getElementById("totalCount").textContent = total;
-document.getElementById("completedCount").textContent = completed;
-document.getElementById("pendingCount").textContent = total - completed;
-const easyCount = problems.filter(
-            p => String(p.difficulty).toLowerCase() === "easy"
-            ).length;
+    const completed = problems.filter(
+        p => p.completed
+    ).length;
 
-            const mediumCount = problems.filter(
-                p => String(p.difficulty).toLowerCase() === "medium"
-                ).length;
+    const pending = total - completed;
 
-                const hardCount = problems.filter(
-                    p => String(p.difficulty).toLowerCase() === "hard"
-                    ).length;
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("completedCount").textContent = completed;
+    document.getElementById("pendingCount").textContent = pending;
 
-                    document.getElementById("easyCount").textContent = easyCount;
-                    document.getElementById("mediumCount").textContent = mediumCount;
-                    document.getElementById("hardCount").textContent = hardCount;
+    document.getElementById("easyCount").textContent =
+        problems.filter(p => p.difficulty === "Easy").length;
 
+    document.getElementById("mediumCount").textContent =
+        problems.filter(p => p.difficulty === "Medium").length;
+
+    document.getElementById("hardCount").textContent =
+        problems.filter(p => p.difficulty === "Hard").length;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-document.querySelectorAll(".add-problem-btn").forEach(button => {
-button.addEventListener("click", () => {
-addProblem(button.dataset.difficulty);
-});
-});
-
-document.getElementById("modalClose").addEventListener(
-"click", closeModal
-);
-
-document.getElementById("modal").addEventListener("click", event => {
-if (event.target.id === "modal") closeModal();
-});
-
+// Initialize
+saveTopics();
+saveProblems();
 renderProblems();
-});
