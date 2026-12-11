@@ -412,4 +412,19 @@ button:active {
     .modal {
         padding: 16px;
     }
+    /* Problem status colours */
+.problem-status.status-pending {
+    color: #dc2626;
+}
+
+.problem-status.status-completed {
+    color: #16a34a;
+}
+
+/* Mark Completed button */
+.actions .complete-btn {
+    background-color: #ffffff;
+    color: #166534;
+    border: 1px solid #d1d5db;
+}
 }
