@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -230,10 +231,17 @@ button:active {
     color: #202433;
 }
 
+/* MARK COMPLETED AND UNDO */
+
 .actions .complete-btn {
-    background: #d9f2e2;
-    color: #126b39;
+    background: #edf0f6;
+    color: #202433;
+    border: 1px solid #e2e5ed;
+    font-size: 12px;
+    padding: 7px 8px;
 }
+
+/* DELETE BUTTON */
 
 .actions .delete-btn {
     background: #ffe3e4;
@@ -247,7 +255,33 @@ button:active {
     padding: 14px 4px;
 }
 
-/* Modal forms */
+/* PENDING STATUS */
+
+.problem-status.status-pending {
+    display: inline-block;
+    background: #dc2626;
+    color: #ffffff;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 6px;
+    margin: 6px 0;
+}
+
+/* COMPLETED STATUS */
+
+.problem-status.status-completed {
+    display: inline-block;
+    background: #16a34a;
+    color: #ffffff;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 6px;
+    margin: 6px 0;
+}
+
+/* MODAL FORMS */
 
 .modal-overlay {
     position: fixed;
@@ -378,6 +412,8 @@ button:active {
     color: #687086;
 }
 
+/* TABLET AND MOBILE */
+
 @media (max-width: 900px) {
     .columns {
         grid-template-columns: 1fr;
@@ -412,39 +448,4 @@ button:active {
     .modal {
         padding: 16px;
     }
-    /* PENDING STATUS */
-.problem-status.status-pending {
-    display: inline-block;
-    background-color: #dc2626;
-    color: #ffffff;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: bold;
-    border-radius: 6px;
-    margin: 6px 0;
-}
-
-/* COMPLETED STATUS */
-.problem-status.status-completed {
-    display: inline-block;
-    background-color: #16a34a;
-    color: #ffffff;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: bold;
-    border-radius: 6px;
-    margin: 6px 0;
-}
-
-/* MARK COMPLETED AND UNDO */
-.actions .complete-btn {
-    background-color: #eef1f7;
-    color: #111827;
-    border: 1px solid #e2e8f0;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
 }
